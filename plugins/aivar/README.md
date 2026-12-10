@@ -40,15 +40,16 @@ URL og OAuth Client ID/Secret, og har ikke noe felt for bearer-token.
 
 | Verktøy | Gjør |
 |---|---|
-| `sok_saker` | Finn saker på adresse, kommune eller kundenavn |
-| `hent_sak` | Full sakskontekst — tiltak, eiendom, kunde, plangrunnlag, kartlag, og dokumentene i saken med status og lenke |
-| `les_saksgrunnlag` | Sakens tema-kort med relevans, status, innhold og åpne avklaringer |
-| `oppdater_kort` | Skriv fakta inn i ett tema-kort |
-| `list_filer` | Filene i sakens Drive-mappe |
+| `sok_saker` | Finn saker på saksnummer, adresse, kommune eller kundenavn |
+| `hent_sak` | Les én sak. Uten `deler`: en kort oversikt. Med `deler`: sak, plan, kartlag, kapitler, punkter, henvendelser, dokumenter, sakskjede, brevtekst, filer, historikk |
+| `oppdater_kort` | Skriv fakta inn i ett kapittel |
 | `hent_fil` | Innholdet i ett vedlegg (tekst som tekst, bilder som bilde, ellers Drive-lenke) |
 | `last_opp_fil` | Legg en fil i saksmappa |
 | `registrer_dokument` | Registrer et dokument laget i saken (Claude Docs, artefakt, Drive, Gmail, chat) med type, status og rev. Samme lenke oppdaterer raden. Bare lenke og metadata, aldri innhold |
-| `les_dokumenter` | Dokumentene i saken med notat, også de utgåtte |
+
+Tabellen viser de mest brukte. Serveren leverer 24 verktøy, og klienten henter
+listen ved tilkobling. `les_saksgrunnlag`, `list_filer` og `les_dokumenter` er
+erstattet av `hent_sak` med `deler`.
 
 Kort oppdatert herfra får `oppdatert_av = 'mcp'`, så endringer utenfra er til å
 skille fra manuelle i saksbildet.
